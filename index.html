@@ -623,11 +623,11 @@ var BLOK_SEQ = {
     { t: 'Examen blanc ADS1', d: 'Théorie + modifier du code a-d.' }
   ],
   ads3: [
-    { t: 'Projet : étapes restantes', d: "La priorité tant que le projet n'est pas fini." },
     { t: 'H14 + H15', d: 'Disk/block, merge sort externe.' },
     { t: 'H16 + H17', d: 'Tables, B+-bomen à la main.' },
-    { t: 'Projet : finir et relire', d: 'Comprendre chaque fonction.' },
-    { t: 'Simulation examen pratique', d: 'Une modification en 1 h, seul.' }
+    { t: "Ton projet : l'expliquer", d: 'Sans notes, à voix haute : pourquoi chaque choix.' },
+    { t: 'Ton projet : le réécrire', d: 'De zéro, chronométré, sans ouvrir ta version.' },
+    { t: 'Simulation examen pratique', d: 'Une modification en 2 h, seul, sans aide ni IA.' }
   ],
   log: [
     { t: 'Prop. : syntaxis en semantiek', d: 'Inductie, waarheidstabellen.' },
@@ -651,6 +651,22 @@ var BLOK_SEQ = {
   ]
 };
 var NEED = { calc: 6, scp1: 7, ads1: 7, ads3: 5, log: 9, dw: 7 };
+
+/* Focus ADS3 + Logica avant leurs examens (choix d'Achraf, 20/12) : les deux grands blocs du jour.
+   Une chaîne seule = le bloc du soir d'un autre cours, pour ne pas le perdre (surtout Calculus, le 11/1). */
+var FOCUS_PLAN = {
+  '2026-12-21': [['ads3', 'H14 Extern geheugen', 'Disk, blocs, cache : slides, puis WPO H14 seul.'], ['log', 'Prop. : syntaxis en semantiek', 'Waarheidstabellen, gevolg, inductie op formules.'], 'calc'],
+  '2026-12-22': [['log', 'Prop. : tableaus', 'Les règles, puis 5 tableaus seul.'], ['ads3', 'H15 Extern sorteren', 'Un merge sort externe à la main, avec les coûts.'], 'scp1'],
+  '2026-12-23': [['ads3', 'H16 Externe opslag', 'Tables et record ids : slides, puis les exercices.'], ['log', 'Prop. : natuurlijke deductie', 'Toutes les règles, puis 5 afleidingen seul.'], 'calc'],
+  '2026-12-24': [['ads3', 'H17 B+-bomen', 'Insérer et supprimer à la main : splits et merges.'], ['log', 'Prop. : metatheorie', 'Consistentie, correctheid, volledigheid : définitions par cœur.']],
+  '2026-12-26': [['log', 'Pred. : syntaxis en semantiek', 'Model, bedeling, waardering van ∃ en ∀ : par cœur, comme en 2025-26.'], ['ads3', "Ton projet : l'expliquer", "À voix haute, sans notes : pourquoi chaque choix, quel coût, quelles alternatives."], 'calc'],
+  '2026-12-27': [['ads3', 'Ton projet : le réécrire (1)', 'De zéro, chronométré, sans ouvrir ta version. Puis compare.'], ['log', 'Pred. : tableaus', 'Traduire des phrases, puis le tableau (oefening 2 de 2025-26).'], 'ads1'],
+  '2026-12-28': [['log', 'Pred. : natuurlijke deductie', '∀I, ∀E, ∃I, ∃E et prenex : 4 afleidingen seul.'], ['ads3', 'WPO ADS3', "Les exercices du cours, seul, comme à l'écrit."], 'calc'],
+  '2026-12-29': [['ads3', 'Simulation examen pratique 1', 'Une modification de ton projet en 2 h, seul, sans aide ni IA.'], ['log', 'Bewijstechnieken', 'Equivalenties et inductie : 4 preuves au brouillon.'], 'dw'],
+  '2026-12-30': [['log', 'Lambda : reductie en Church', 'Reducties stap voor stap, getallen, if, iszero.'], ['ads3', 'Ton projet : le réécrire (2)', 'Vise la moitié du temps de la première fois.'], 'calc'],
+  '2026-12-31': [['ads3', 'Simulation examen pratique 2', 'Une autre modification, en conditions réelles.'], ['log', 'Lambda : fixpunten en Y', 'Définition, Y-combinator, preuve du fixpoint.']],
+  '2027-01-02': [['log', 'Examen Logica 2025-26', 'Dans tes Téléchargements : chronométré, livre fermé.'], ['log', "Corriger l'examen 2025-26", "Refais chaque erreur jusqu'à la réussir seul."], 'scp1']
+};
 
 function pad(n) { return (n < 10 ? '0' : '') + n; }
 function ymdOf(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
@@ -708,10 +724,10 @@ function finalBlocks(c, k, L) {
   var code = c === 'scp1' || c === 'ads1' || c === 'ads3';
   function b(slot, t, d, m) { return { slot: slot, t: t, d: d, m: m }; }
   var memo = b('Matin', 'Mémoriser définitions et énoncés', proof ? 'Cours fermé : écris, vérifie, recommence.' : (code ? 'Complexités et principes clés, cours fermé.' : 'Formules et méthodes, cours fermé.'), 180);
-  var blanc = b('Après-midi', 'Examen blanc chronométré', c === 'log' ? 'Examen 2025-26 (Téléchargements).' : "Ancien examen ou série d'exos, en temps réel.", 180);
+  var blanc = b('Après-midi', 'Examen blanc chronométré', c === 'log' ? "Une série d'exos en temps réel, ou l'examen 2025-26 si tu ne l'as pas encore fait." : "Ancien examen ou série d'exos, en temps réel.", 180);
   var deep = b('Matin', proof ? 'Preuves de mémoire' : (c === 'ads3' ? 'Modifier ton projet seul' : (code ? 'Code à la main' : 'Formules de mémoire')),
     proof ? 'Cours fermé, brouillon, vérifier.' : (c === 'ads3' ? 'Deux changements plausibles, chronométrés.' : (code ? 'Puis teste dans DrRacket.' : 'Dérivées, intégrales, schéma DV.')), 210);
-  var calm = b('Après-midi', 'Fiches + exos types', 'Le soir : prépare ton sac et dors tôt.', 210);
+  var calm = b('Après-midi', 'Fiches + exos types', 'Le soir : prépare ton sac.', 210);
   if (L >= 3) {
     if (k >= 3) return [memo, b('Après-midi', 'Exos pas encore au niveau 3', 'Sans solution sous les yeux.', 180), b('Soir', 'Examen blanc chronométré', blanc.d, 120)];
     if (k === 2) return [deep, b('Après-midi', "Corriger l'examen blanc", 'Refais chaque erreur au niveau 3.', 180), b('Soir', 'Fiche erreurs fréquentes', 'Une page, à relire demain.', 60)];
@@ -735,7 +751,7 @@ function buildBlok(settings) {
     windowLen[e.date] = Math.max(0, Math.min(FINAL_DAYS[e.c] || 3, diffDays(prevDate, e.date) - 1));
     prevDate = e.date;
   });
-  var days = [];
+  var days = [], focusCount = {};
   for (var d = BLOK_START; d <= BLOK_END; d = addDays(d, 1)) {
     var todays = exams.filter(function (e) { return e.date === d; });
     var upcoming = exams.filter(function (e) { return e.date > d; });
@@ -761,7 +777,14 @@ function buildBlok(settings) {
         if (half) fb = fb.slice(0, 1);
         fb.forEach(function (b, i) { day.blocks.push({ id: 'b-' + d + '-' + i, c: next.c, slot: b.slot, t: b.t, d: b.d, m: b.m }); });
       } else {
-        day.slots = half ? [['Matin', 180], ['Après-midi', 120]] : [['Matin', 180], ['Après-midi', 180], ['Soir', 120]];
+        var daySlots = half ? [['Matin', 180], ['Après-midi', 120]] : [['Matin', 180], ['Après-midi', 180], ['Soir', 120]];
+        if (FOCUS_PLAN[d]) FOCUS_PLAN[d].slice(0, daySlots.length).forEach(function (b, i) {
+          var c = typeof b === 'string' ? b : b[0], n = focusCount[c] || 0;
+          var item = typeof b === 'string' ? BLOK_SEQ[c][n % BLOK_SEQ[c].length] : { t: b[1], d: b[2] };
+          focusCount[c] = n + 1;
+          day.blocks.push({ id: 'b-' + d + '-' + i, c: c, slot: daySlots[i][0], t: item.t, d: item.d, m: daySlots[i][1] });
+        });
+        else day.slots = daySlots;
       }
     }
     days.push(day);
@@ -770,7 +793,7 @@ function buildBlok(settings) {
   days.forEach(function (day, di) { day.slots.forEach(function (s, si) { slots.push({ di: di, si: si, date: day.date, slot: s[0], m: s[1] }); }); });
   var assigned = {}, lastIdx = {};
   COURSE_ORDER.forEach(function (c) {
-    assigned[c] = 0;
+    assigned[c] = focusCount[c] || 0;
     var li = -1;
     slots.forEach(function (s, i) { if (!courseExam[c] || s.date < courseExam[c]) li = i; });
     lastIdx[c] = li;
@@ -911,7 +934,7 @@ var CHAPTERS = {
 };
 function fiche(id, a) { return 'https://caliweb.vub.be/?page=course-offer&id=' + id + '&anchor=' + a + '&target=pr&year=2627&language=nl&output=html'; }
 var INFO = {
-  ads3: { name: 'ADS3', note: 'Projet, écrit et pratique, chacun sur 20.', trap: 'Une partie sous 7 : note finale = la plus basse.', key: 'Projet B+-tree sibling pointers : dimanche 20/12, 23 h 59, sans IA. À l’examen pratique, tu l’étends.', fiche: fiche('011807', 1) },
+  ads3: { name: 'ADS3', note: 'Projet, écrit et pratique, chacun sur 20.', trap: 'Une partie sous 7 : note finale = la plus basse.', key: 'Projet déposé le 20/12. À l’écrit, tu l’expliques ; au pratique, tu l’étends seul et sans IA.', fiche: fiche('011807', 1) },
   log: { name: 'Logica', note: 'Écrit = 100 %. Théorie + exercice par partie.', trap: 'La lambda-calculus arrive en fin de semestre.', key: 'Modèles : TE 2025 et examen 2025-26.', fiche: fiche('009182', 2) },
   calc: { name: 'Calculus 1', note: 'Tentamen 24 % + StudyGPS 6 % du cours.', trap: 'Sous 8 : tout le cours à 7. Pas de reprise en juin.', key: '16/20 sur StudyGPS : ~6/20 au tentamen suffit pour 8.', fiche: fiche('009205', 1) },
   scp1: { name: 'SCP1', note: 'Écrit = 100 %. La TE ne change rien.', trap: 'Il faut écrire du code seul, pas relire.', key: 'Chaque semaine : WPO seul + 3 Dodona.', fiche: fiche('000085', 2) },
