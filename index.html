@@ -724,7 +724,7 @@ function finalBlocks(c, k, L) {
   var code = c === 'scp1' || c === 'ads1' || c === 'ads3';
   function b(slot, t, d, m) { return { slot: slot, t: t, d: d, m: m }; }
   var memo = b('Matin', 'Mémoriser définitions et énoncés', proof ? 'Cours fermé : écris, vérifie, recommence.' : (code ? 'Complexités et principes clés, cours fermé.' : 'Formules et méthodes, cours fermé.'), 180);
-  var blanc = b('Après-midi', 'Examen blanc chronométré', c === 'log' ? "Une série d'exos en temps réel, ou l'examen 2025-26 si tu ne l'as pas encore fait." : "Ancien examen ou série d'exos, en temps réel.", 180);
+  var blanc = b('Après-midi', 'Examen blanc chronométré', c === 'log' ? "Une série d'exos en temps réel, ou l'examen 2025-26 si tu ne l'as pas encore fait." : c === 'calc' ? "L'examen de janvier 2025 (Téléchargements), en temps réel, sans ouvrir les solutions." : "Ancien examen ou série d'exos, en temps réel.", 180);
   var deep = b('Matin', proof ? 'Preuves de mémoire' : (c === 'ads3' ? 'Modifier ton projet seul' : (code ? 'Code à la main' : 'Formules de mémoire')),
     proof ? 'Cours fermé, brouillon, vérifier.' : (c === 'ads3' ? 'Deux changements plausibles, chronométrés.' : (code ? 'Puis teste dans DrRacket.' : 'Dérivées, intégrales, schéma DV.')), 210);
   var calm = b('Après-midi', 'Fiches + exos types', 'Le soir : prépare ton sac.', 210);
